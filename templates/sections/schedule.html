@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Расписание{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="h3 mb-4">Общее расписание</h1>
+    {% include 'sections/session_table.html' with sessions=sessions %}
+</div>
+{% endblock %}

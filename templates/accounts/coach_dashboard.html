@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Кабинет тренера{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="h3 mb-4">Кабинет тренера</h1>
+    <div class="card page-card">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Моё расписание</h2>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Дата</th><th>Секция</th><th>Зал</th><th>Участники</th><th>Статус</th><th></th></tr></thead>
+                    <tbody>
+                    {% for session in coach_sessions %}
+                        <tr>
+                            <td>{{ session.start_time|date:'d.m.Y H:i' }}</td>
+                            <td>{{ session.section.title }}</td>
+                            <td>{{ session.hall.name }}</td>
+                            <td>{{ session.active_enrollments_count }}/{{ session.max_participants }}</td>
+                            <td><span class="badge badge-{{ session.status }}">{{ session.get_status_display }}</span></td>
+                            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'session_detail' session.pk %}">Участники</a></td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="6" class="text-center text-muted py-4">Занятий пока нет.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}О проекте{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="card page-card">
+        <div class="card-body p-4">
+            <h1 class="h3">О проекте</h1>
+            <p>Проект реализован на Python, Django и Django REST Framework. Он демонстрирует MTV-вариацию MVC: модели отвечают за данные, views координируют запросы, templates формируют клиентское представление.</p>
+            <p class="mb-0">В системе есть роли администратора, тренера и пользователя, расписание занятий, запись и отмена записи, а также REST API для взаимодействия с фронтендом.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

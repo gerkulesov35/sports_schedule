@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ section.title }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="card page-card mb-4">
+        <div class="card-body p-4">
+            <span class="badge text-bg-primary">{{ section.get_level_display }}</span>
+            <h1 class="h3 mt-3">{{ section.title }}</h1>
+            <p>{{ section.description }}</p>
+            <div class="text-muted">Возрастная группа: {{ section.age_group }}</div>
+        </div>
+    </div>
+    <h2 class="h4 mb-3">Ближайшие занятия</h2>
+    {% include 'sections/session_table.html' with sessions=sessions %}
+</div>
+{% endblock %}

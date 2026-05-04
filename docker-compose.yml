@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sports_schedule_db
+    environment:
+      POSTGRES_DB: sports_schedule
+      POSTGRES_USER: sports_user
+      POSTGRES_PASSWORD: sports_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

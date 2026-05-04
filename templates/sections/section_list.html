@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Секции{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Спортивные секции</h1>
+        <a href="{% url 'schedule' %}" class="btn btn-outline-primary">Общее расписание</a>
+    </div>
+    <div class="row g-3">
+        {% for section in sections %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card page-card h-100">
+                    <div class="card-body">
+                        <span class="badge text-bg-primary">{{ section.get_level_display }}</span>
+                        <h2 class="h5 mt-3">{{ section.title }}</h2>
+                        <p class="text-muted">{{ section.description|truncatewords:22 }}</p>
+                        <div class="small mb-3">Возрастная группа: {{ section.age_group }}</div>
+                        <a href="{% url 'section_detail' section.pk %}" class="btn btn-primary">Открыть</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col"><div class="alert alert-info">Секции пока не добавлены.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
