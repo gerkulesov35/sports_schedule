@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Мои занятия{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Мои занятия</h1>
+    <a class="btn btn-primary" href="{% url 'coach_session_create' %}">Создать занятие</a>
+</div>
+<div class="table-responsive bg-white rounded page-card">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light"><tr><th>Дата</th><th>Секция</th><th>Зал</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>
+        {% for session in sessions %}
+            <tr>
+                <td>{{ session.start_time|date:'d.m.Y H:i' }}</td>
+                <td>{{ session.section.title }}</td>
+                <td>{{ session.hall.name }}</td>
+                <td><span class="badge badge-{{ session.status }}">{{ session.get_status_display }}</span></td>
+                <td class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'coach_session_edit' session.pk %}">Редактировать</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'coach_session_participants' session.pk %}">Участники</a>
+                    <form method="post" action="{% url 'coach_session_cancel' session.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Отменить</button></form>
+                    <form method="post" action="{% url 'coach_session_complete' session.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">Завершить</button></form>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Занятий пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,6 +1,7 @@
 from django.contrib.auth import login
+from django.contrib.auth.views import LoginView
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import FormView, TemplateView
 from rest_framework.permissions import IsAuthenticated
@@ -11,6 +12,14 @@ from enrollments.models import Enrollment
 from sections.models import SportSection, TrainingSession
 from .forms import SignUpForm
 from .models import Profile
+
+
+def role_redirect_url(user):
+    if user.is_superuser or getattr(getattr(user, 'profile', None), 'role', None) == Profile.Role.ADMIN:
+        return '/admin/'
+    if getattr(getattr(user, 'profile', None), 'role', None) == Profile.Role.COACH:
+        return '/coach/'
+    return '/dashboard/'
 
 
 def home_view(request):
@@ -34,11 +43,27 @@ class SignUpView(FormView):
     def form_valid(self, form):
         user = form.save()
         login(self.request, user)
+        self.success_url = role_redirect_url(user)
         return super().form_valid(form)
+
+
+class RoleLoginView(LoginView):
+    template_name = 'registration/login.html'
+
+    def get_success_url(self):
+        return role_redirect_url(self.request.user)
 
 
 class DashboardView(LoginRequiredMixin, TemplateView):
     template_name = 'accounts/dashboard.html'
+
+    def dispatch(self, request, *args, **kwargs):
+        role = getattr(getattr(request.user, 'profile', None), 'role', None)
+        if request.user.is_superuser or role == Profile.Role.ADMIN:
+            return redirect('/admin/')
+        if role == Profile.Role.COACH:
+            return redirect('coach_dashboard')
+        return super().dispatch(request, *args, **kwargs)
 
     def get_template_names(self):
         profile = getattr(self.request.user, 'profile', None)

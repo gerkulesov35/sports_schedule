@@ -34,20 +34,22 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="card page-card">
-                <div class="card-body">
-                    <h2 class="h5">Участники</h2>
-                    <ul class="list-group list-group-flush">
-                        {% for enrollment in participants %}
-                            <li class="list-group-item px-0">{{ enrollment.user.get_full_name|default:enrollment.user.username }}</li>
-                        {% empty %}
-                            <li class="list-group-item px-0 text-muted">Пока никто не записался.</li>
-                        {% endfor %}
-                    </ul>
+        {% if can_view_participants %}
+            <div class="col-lg-4">
+                <div class="card page-card">
+                    <div class="card-body">
+                        <h2 class="h5">Участники</h2>
+                        <ul class="list-group list-group-flush">
+                            {% for enrollment in participants %}
+                                <li class="list-group-item px-0">{{ enrollment.user.get_full_name|default:enrollment.user.username }}</li>
+                            {% empty %}
+                                <li class="list-group-item px-0 text-muted">Пока никто не записался.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

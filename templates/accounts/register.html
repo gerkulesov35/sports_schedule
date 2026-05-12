@@ -24,4 +24,18 @@
         </div>
     </div>
 </div>
+<script>
+    const roleInputs = document.querySelectorAll('input[name="role"]');
+    const coachFields = ['specialization', 'experience_years', 'bio'].map((name) => {
+        const input = document.querySelector(`[name="${name}"]`);
+        return input ? input.closest('.mb-3') : null;
+    }).filter(Boolean);
+    function toggleCoachFields() {
+        const selected = document.querySelector('input[name="role"]:checked');
+        const isCoach = selected && selected.value === 'COACH';
+        coachFields.forEach((field) => field.classList.toggle('d-none', !isCoach));
+    }
+    roleInputs.forEach((input) => input.addEventListener('change', toggleCoachFields));
+    toggleCoachFields();
+</script>
 {% endblock %}

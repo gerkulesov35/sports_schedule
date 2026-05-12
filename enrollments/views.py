@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.views import View
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import PermissionDenied
 
 from accounts.models import Profile
 from .models import Enrollment
@@ -39,7 +40,15 @@ class EnrollmentViewSet(
         queryset = Enrollment.objects.select_related('session__section', 'session__hall', 'session__coach__user')
         if user.is_staff or role == Profile.Role.ADMIN:
             return queryset
+        if role == Profile.Role.COACH and hasattr(user, 'coach_profile'):
+            return queryset.filter(session__coach=user.coach_profile)
         return queryset.filter(user=user)
+
+    def perform_create(self, serializer):
+        role = getattr(getattr(self.request.user, 'profile', None), 'role', None)
+        if role != Profile.Role.USER:
+            raise PermissionDenied('Создавать записи может только участник.')
+        serializer.save()
 
     def perform_update(self, serializer):
         enrollment = self.get_object()

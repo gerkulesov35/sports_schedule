@@ -13,6 +13,13 @@ class SportSection(models.Model):
     description = models.TextField()
     level = models.CharField(max_length=20, choices=Level.choices, default=Level.BEGINNER)
     age_group = models.CharField(max_length=50)
+    coach = models.ForeignKey(
+        'CoachProfile',
+        on_delete=models.SET_NULL,
+        related_name='sections',
+        null=True,
+        blank=True,
+    )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -78,6 +85,10 @@ class TrainingSession(models.Model):
     def clean(self):
         if self.end_time <= self.start_time:
             raise ValidationError({'end_time': 'Время окончания должно быть позже времени начала.'})
+        if self.max_participants <= 0:
+            raise ValidationError({'max_participants': 'Количество участников должно быть больше нуля.'})
+        if self.section_id and self.coach_id and self.section.coach_id and self.section.coach_id != self.coach_id:
+            raise ValidationError({'section': 'Тренер может создать занятие только для своей секции.'})
 
     def save(self, *args, **kwargs):
         self.full_clean()

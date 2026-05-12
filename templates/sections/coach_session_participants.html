@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Участники занятия{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Участники занятия</h1>
+        <div class="text-muted">{{ session.section.title }} · {{ session.start_time|date:'d.m.Y H:i' }}</div>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'coach_session_list' %}">Назад</a>
+</div>
+<div class="card page-card">
+    <div class="card-body">
+        <ul class="list-group list-group-flush">
+            {% for enrollment in participants %}
+                <li class="list-group-item px-0">
+                    {{ enrollment.user.get_full_name|default:enrollment.user.username }}
+                    <span class="text-muted small">{{ enrollment.user.email }}</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item px-0 text-muted">На занятие пока никто не записался.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

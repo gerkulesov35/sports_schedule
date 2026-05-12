@@ -5,9 +5,9 @@ from .models import CoachProfile, Hall, SportSection, TrainingSession
 
 @admin.register(SportSection)
 class SportSectionAdmin(admin.ModelAdmin):
-    list_display = ('title', 'level', 'age_group', 'is_active', 'created_at')
-    search_fields = ('title', 'description', 'age_group')
-    list_filter = ('level', 'is_active', 'created_at')
+    list_display = ('title', 'coach', 'level', 'age_group', 'is_active', 'created_at')
+    search_fields = ('title', 'description', 'age_group', 'coach__user__username')
+    list_filter = ('level', 'coach', 'is_active', 'created_at')
     ordering = ('title',)
 
 

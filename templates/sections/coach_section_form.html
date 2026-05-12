@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block title %}Секция тренера{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card page-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">{% if object %}Редактировать секцию{% else %}Создать секцию{% endif %}</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {% if field.field.widget.input_type == 'checkbox' %}
+                                <div class="form-check">{{ field|add_class:'form-check-input' }}</div>
+                            {% else %}
+                                {{ field|add_class:'form-control' }}
+                            {% endif %}
+                            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button class="btn btn-primary">Сохранить</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'coach_section_list' %}">Назад</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

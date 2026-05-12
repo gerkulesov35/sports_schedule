@@ -28,7 +28,7 @@ python manage.py runserver
 - `/` — главная страница;
 - `/sections/` — список секций;
 - `/sections/<id>/` — карточка секции;
-- `/sections/schedule/` — общее расписание;
+- `/schedule/` — общее расписание
 - `/sections/sessions/<id>/` — детальная страница занятия;
 - `/register/` — регистрация;
 - `/accounts/login/` — вход;

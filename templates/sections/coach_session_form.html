@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block title %}Занятие тренера{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card page-card">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">{% if object %}Редактировать занятие{% else %}Создать занятие{% endif %}</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field|add_class:'form-control' }}
+                            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                    {% endfor %}
+                    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+                    <button class="btn btn-primary">Сохранить</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'coach_session_list' %}">Назад</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

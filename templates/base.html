@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="h-100">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
         .badge-completed { background: #6c757d; }
     </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="{% url 'home' %}">SportSchedule</a>
@@ -24,14 +24,24 @@
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Главная</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'section_list' %}">Секции</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'schedule' %}">Расписание</a></li>
                 <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">О проекте</a></li>
-                <li class="nav-item"><a class="nav-link" href="/api/sections/">API</a></li>
             </ul>
             <ul class="navbar-nav">
                 {% if user.is_authenticated %}
-                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Кабинет</a></li>
+                    {% if user.is_superuser or user.profile.role == 'ADMIN' %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Админ-панель</a></li>
+                    {% elif user.profile.role == 'COACH' %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'coach_section_list' %}">Мои секции</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'coach_session_list' %}">Мои занятия</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'coach_section_create' %}">Создать секцию</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'coach_session_create' %}">Создать занятие</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'coach_dashboard' %}">Кабинет тренера</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Мои записи</a></li>
+                    {% endif %}
                     <li class="nav-item">
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
@@ -47,7 +57,7 @@
     </div>
 </nav>
 
-<main>
+<main class="flex-grow-1">
     {% if messages %}
         <div class="container mt-3">
             {% for message in messages %}
@@ -55,10 +65,13 @@
             {% endfor %}
         </div>
     {% endif %}
-    {% block content %}{% endblock %}
+    <div class="container py-4">
+        {% block content %}
+        {% endblock %}
+    </div>
 </main>
 
-<footer class="py-4 mt-5 border-top bg-white">
+<footer class="mt-auto py-4 border-top bg-white">
     <div class="container text-muted small">Учебный Django/DRF проект для управления расписанием спортивных секций.</div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
